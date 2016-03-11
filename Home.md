@@ -1,1 +1,1 @@
-JStack 介绍
+[JStack 介绍](https://github.com/Jaler/JavaAnalystTools/wiki/JStack-tool-instroduction)
