@@ -45,3 +45,21 @@ at jaler.deadlock.Philosopher.eat(Philosopher.java:22)
 at jaler.deadlock.Philosopher.run(Philosopher.java:38)
 at java.lang.Thread.run(Thread.java:745)
 
+我们就近分析Philosopher0线程，它当前状态State is BLOCKED, lock了0x00000007aabee7d8， 等待lock 0x00000007aabee7e8. 而0x00000007aabee7e8 被线程 Philosopher1 lock了，但线程Philosopher1 在等待获取0x00000007aabee7f8...最终结果就是每个哲学家持有一个锁不放手，而且在等待另外一个锁。最终谁都吃不上。
+
+我们现在已经大概能看懂jstack信息了，并且知道它一般用来分析死锁问题，接下来我们对这个命令进行一些详细的介绍： daisydeMacBook-Air:~ daisy$ jstack -help Usage: 
+* jstack [-l] (to connect to running process) 
+* jstack -F [-m] [-l] (to connect to a hung process) 
+* jstack [-m] [-l] (to connect to a core file) 
+* jstack [-m] [-l] [server_id@] (to connect to a remote debug server)
+
+Options: 
+* -F to force a thread dump. Use when jstack does not respond (process is hung) 
+* -m to print both java and native frames (mixed mode) 
+* -l long listing. Prints additional information about locks 
+* -h or -help to print this help message 
+帮助说的很清楚， jstack可以跟4个参数：
+ * -F 当jstack无法输出时，加上-F可以强制输出 
+* -m 除了打印java堆栈信息外，还输出native方法的堆栈信息；当需要分析native调用时可以使用 
+* -l 打印更多锁的信息 
+* -h help文档
