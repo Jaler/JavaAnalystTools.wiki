@@ -1,7 +1,7 @@
  **JStack**用于产生虚拟机当前时刻的线程快照;  
  即所有线程当前的堆栈状态，通过分析当前堆栈的状态我们可以知道当前线程在等待什么资源，占有什么资源.  
  通过分析各个线程占有的资源和等待的资源发现死锁问题等等。  
- 我这里写了一个饥饿版哲学家思考问题，来产生死锁问题，代码在DeadLock下面大家可以参考  
+ 我这里写了一个饥饿版哲学家思考问题，来产生死锁问题，代码在DiningPhilosophersHungryVersion.java  大家可以参考  
  我将jstack主要信息列出，如下：  
  daisydeMacBook-Air:~ daisy$ jps  
  1099 DiningPhilosophers  
